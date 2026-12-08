@@ -45,7 +45,7 @@ pipeline {
                         HTTP_CODE=$(curl --silent --show-error --insecure \
                           --user "$RESTMAN_USER:$RESTMAN_PASS" \
                           --request PUT \
-                          "$GATEWAY_URL/restman/1.0/bundle?defaultAction=NewOrUpdate" \
+                          "$GATEWAY_URL/restman/1.0/bundle" \
                           --header "Content-Type: application/xml" \
                           --data-binary "@$BUNDLE_FILE" \
                           --output restman-import-response.xml \
