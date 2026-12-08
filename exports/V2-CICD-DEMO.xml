@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<l7:Item xmlns:l7="http://ns.l7tech.com/2010/04/gateway-management">
+    <l7:Name>Bundle</l7:Name>
+    <l7:Type>BUNDLE</l7:Type>
+    <l7:TimeStamp>2026-12-08T11:40:50.847+05:30</l7:TimeStamp>
+    <l7:Link rel="self" uri="https://192.168.10.40:8443/restman/1.0/bundle/service/3cb838aa2d51b2d2cf93a3289c8a18c3"/>
+    <l7:Resource>
+        <l7:Bundle>
+            <l7:References>
+                <l7:Item>
+                    <l7:Name>#OTK HTTP Method Validation</l7:Name>
+                    <l7:Id>303eaa3c2c3dbc1a7b1661b134981c72</l7:Id>
+                    <l7:Type>POLICY</l7:Type>
+                    <l7:TimeStamp>2026-12-08T11:40:50.841+05:30</l7:TimeStamp>
+                    <l7:Resource>
+                        <l7:Policy guid="a5123f9f-1502-460d-a3ec-e218fdec31b3" id="303eaa3c2c3dbc1a7b1661b134981c72" version="0">
+                            <l7:PolicyDetail folderId="161861da3a78c5dcdc62696d16914781" guid="a5123f9f-1502-460d-a3ec-e218fdec31b3" id="303eaa3c2c3dbc1a7b1661b134981c72" version="0">
+<l7:Name>#OTK HTTP Method Validation</l7:Name>
+<l7:PolicyType>Include</l7:PolicyType>
+<l7:Properties>
+    <l7:Property key="hasRouting">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+    <l7:Property key="revision">
+        <l7:LongValue>1</l7:LongValue>
+    </l7:Property>
+    <l7:Property key="soap">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+</l7:Properties>
+                            </l7:PolicyDetail>
+                            <l7:Resources>
+<l7:ResourceSet tag="policy">
+    <l7:Resource type="policy">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;wsp:Policy xmlns:L7p="http://www.layer7tech.com/ws/policy" xmlns:wsp="http://schemas.xmlsoap.org/ws/2002/12/policy"&gt;
+    &lt;wsp:All wsp:Usage="Required"&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="Policy Fragment: #OTK HTTP Method Validation"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="=== Set custom logic for HTTP validation below ==="/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="=== Add any new Context Variables or extensions below ==="/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:SetVariable&gt;
+            &lt;L7p:Base64Expression stringValue="MjAw"/&gt;
+            &lt;L7p:VariableToSet stringValue="status"/&gt;
+        &lt;/L7p:SetVariable&gt;
+        &lt;L7p:SetVariable&gt;
+            &lt;L7p:Base64Expression stringValue="JHttZXRob2R9"/&gt;
+            &lt;L7p:VariableToSet stringValue="http_method_allowed"/&gt;
+        &lt;/L7p:SetVariable&gt;
+        &lt;L7p:SetVariable&gt;
+            &lt;L7p:Base64Expression stringValue="JHtyZXF1ZXN0Lmh0dHAubWV0aG9kfQ=="/&gt;
+            &lt;L7p:VariableToSet stringValue="http_method_used"/&gt;
+        &lt;/L7p:SetVariable&gt;
+        &lt;L7p:Split&gt;
+            &lt;L7p:IgnoreEmptyValues booleanValue="true"/&gt;
+            &lt;L7p:InputVariable stringValue="method"/&gt;
+            &lt;L7p:OutputVariable stringValue="method"/&gt;
+            &lt;L7p:SplitPattern stringValue="|"/&gt;
+            &lt;L7p:SplitPatternRegEx booleanValue="false"/&gt;
+        &lt;/L7p:Split&gt;
+        &lt;wsp:OneOrMore wsp:Usage="Required"&gt;
+            &lt;L7p:ComparisonAssertion&gt;
+                &lt;L7p:Expression1 stringValue="${method}"/&gt;
+                &lt;L7p:Expression2 stringValue="${request.http.method}"/&gt;
+                &lt;L7p:MultivaluedComparison multivaluedComparison="ANY"/&gt;
+                &lt;L7p:Predicates predicates="included"&gt;
+                    &lt;L7p:item binary="included"&gt;
+                        &lt;L7p:RightValue stringValue="${request.http.method}"/&gt;
+                    &lt;/L7p:item&gt;
+                &lt;/L7p:Predicates&gt;
+            &lt;/L7p:ComparisonAssertion&gt;
+            &lt;wsp:All wsp:Usage="Required"&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="NDA1"/&gt;
+                    &lt;L7p:VariableToSet stringValue="status"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="ew0KICAgICAgICAgICAgICAgICJlcnJvciI6ImludmFsaWRfbWV0aG9kIiwNCiAgICAgICAgICAgICAgICAiZXJyb3JfZGVzY3JpcHRpb24iOiIke3JlcXVlc3QuaHR0cC5tZXRob2R9IG5vdCBwZXJtaXR0ZWQiDQogICAgICAgICAgICAgICAgfQ="/&gt;
+                    &lt;L7p:VariableToSet stringValue="error.msg"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="YXBwbGljYXRpb24vanNvbjtjaGFyc2V0PVVURi04"/&gt;
+                    &lt;L7p:VariableToSet stringValue="content-type"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:AddHeader&gt;
+                    &lt;L7p:HeaderName stringValue="ALLOW"/&gt;
+                    &lt;L7p:HeaderValue stringValue="${method}"/&gt;
+                    &lt;L7p:Target target="RESPONSE"/&gt;
+                &lt;/L7p:AddHeader&gt;
+                &lt;L7p:FalseAssertion/&gt;
+            &lt;/wsp:All&gt;
+        &lt;/wsp:OneOrMore&gt;
+    &lt;/wsp:All&gt;
+&lt;/wsp:Policy&gt;
+</l7:Resource>
+</l7:ResourceSet>
+                            </l7:Resources>
+                        </l7:Policy>
+                    </l7:Resource>
+                </l7:Item>
+                <l7:Item>
+                    <l7:Name>OTK HTTP Method Validation</l7:Name>
+                    <l7:Id>e001cfd0c1c1ffaa18e187b5e72fd946</l7:Id>
+                    <l7:Type>POLICY</l7:Type>
+                    <l7:TimeStamp>2026-12-08T11:40:50.841+05:30</l7:TimeStamp>
+                    <l7:Resource>
+                        <l7:Policy guid="6aa2d277-b510-44e2-88ef-31ff01840c28" id="e001cfd0c1c1ffaa18e187b5e72fd946" version="0">
+                            <l7:PolicyDetail folderId="e001cfd0c1c1ffaa18e187b5e72fd08e" guid="6aa2d277-b510-44e2-88ef-31ff01840c28" id="e001cfd0c1c1ffaa18e187b5e72fd946" version="0">
+<l7:Name>OTK HTTP Method Validation</l7:Name>
+<l7:PolicyType>Include</l7:PolicyType>
+<l7:Properties>
+    <l7:Property key="hasRouting">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+    <l7:Property key="revision">
+        <l7:LongValue>1</l7:LongValue>
+    </l7:Property>
+    <l7:Property key="soap">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+</l7:Properties>
+                            </l7:PolicyDetail>
+                            <l7:Resources>
+<l7:ResourceSet tag="policy">
+    <l7:Resource type="policy">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;wsp:Policy xmlns:L7p="http://www.layer7tech.com/ws/policy" xmlns:wsp="http://schemas.xmlsoap.org/ws/2002/12/policy"&gt;
+    &lt;wsp:All wsp:Usage="Required"&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue=" ============================================"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue=" === ***  THIS POLICY IS READ ONLY ***"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue=" === If you have the need to customize this policy"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue=" === please contact CA APIM Support so we can improve customization capability"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue=" ============================================"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="This policy can be found and should be used as 'Encapsulated Assertion'!"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:Include&gt;
+            &lt;L7p:PolicyGuid stringValue="a5123f9f-1502-460d-a3ec-e218fdec31b3"/&gt;
+            &lt;L7p:PolicyName stringValue="#OTK HTTP Method Validation"/&gt;
+        &lt;/L7p:Include&gt;
+    &lt;/wsp:All&gt;
+&lt;/wsp:Policy&gt;
+</l7:Resource>
+</l7:ResourceSet>
+                            </l7:Resources>
+                        </l7:Policy>
+                    </l7:Resource>
+                </l7:Item>
+                <l7:Item>
+                    <l7:Name>OTK HTTP Method Validation</l7:Name>
+                    <l7:Id>3f6b5c92ca2ac3665bc7d8780bc4d876</l7:Id>
+                    <l7:Type>ENCAPSULATED_ASSERTION</l7:Type>
+                    <l7:TimeStamp>2026-12-08T11:40:50.841+05:30</l7:TimeStamp>
+                    <l7:Resource>
+                        <l7:EncapsulatedAssertion id="3f6b5c92ca2ac3665bc7d8780bc4d876" version="0">
+                            <l7:Name>OTK HTTP Method Validation</l7:Name>
+                            <l7:Guid>b8822449-71ff-455b-8f10-39122e6c549b</l7:Guid>
+                            <l7:PolicyReference id="e001cfd0c1c1ffaa18e187b5e72fd946" resourceUri="http://ns.l7tech.com/2010/04/gateway-management/policies"/>
+                            <l7:EncapsulatedArguments>
+<l7:EncapsulatedAssertionArgument>
+    <l7:Ordinal>1</l7:Ordinal>
+    <l7:ArgumentName>method</l7:ArgumentName>
+    <l7:ArgumentType>string</l7:ArgumentType>
+    <l7:GuiLabel>Valid HTTP Method (...|...)</l7:GuiLabel>
+    <l7:GuiPrompt>true</l7:GuiPrompt>
+</l7:EncapsulatedAssertionArgument>
+<l7:EncapsulatedAssertionArgument>
+    <l7:Ordinal>2</l7:Ordinal>
+    <l7:ArgumentName>custom</l7:ArgumentName>
+    <l7:ArgumentType>string</l7:ArgumentType>
+    <l7:GuiLabel>Custom</l7:GuiLabel>
+    <l7:GuiPrompt>true</l7:GuiPrompt>
+</l7:EncapsulatedAssertionArgument>
+                            </l7:EncapsulatedArguments>
+                            <l7:EncapsulatedResults>
+<l7:EncapsulatedAssertionResult>
+    <l7:ResultName>content-type</l7:ResultName>
+    <l7:ResultType>string</l7:ResultType>
+</l7:EncapsulatedAssertionResult>
+<l7:EncapsulatedAssertionResult>
+    <l7:ResultName>custom_data</l7:ResultName>
+    <l7:ResultType>string</l7:ResultType>
+</l7:EncapsulatedAssertionResult>
+<l7:EncapsulatedAssertionResult>
+    <l7:ResultName>error.msg</l7:ResultName>
+    <l7:ResultType>string</l7:ResultType>
+</l7:EncapsulatedAssertionResult>
+<l7:EncapsulatedAssertionResult>
+    <l7:ResultName>http_method_allowed</l7:ResultName>
+    <l7:ResultType>string</l7:ResultType>
+</l7:EncapsulatedAssertionResult>
+<l7:EncapsulatedAssertionResult>
+    <l7:ResultName>http_method_used</l7:ResultName>
+    <l7:ResultType>string</l7:ResultType>
+</l7:EncapsulatedAssertionResult>
+<l7:EncapsulatedAssertionResult>
+    <l7:ResultName>status</l7:ResultName>
+    <l7:ResultType>string</l7:ResultType>
+</l7:EncapsulatedAssertionResult>
+                            </l7:EncapsulatedResults>
+                            <l7:Properties>
+<l7:Property key="allowTracing">
+    <l7:StringValue>true</l7:StringValue>
+</l7:Property>
+<l7:Property key="description">
+    <l7:StringValue>Validates the used HTTP method.</l7:StringValue>
+</l7:Property>
+<l7:Property key="doc_category">
+    <l7:StringValue>Access_Control</l7:StringValue>
+</l7:Property>
+<l7:Property key="doc_in_method">
+    <l7:StringValue>A pipe separated list of accepted http methods</l7:StringValue>
+</l7:Property>
+<l7:Property key="paletteFolder">
+    <l7:StringValue>internalAssertions</l7:StringValue>
+</l7:Property>
+<l7:Property key="paletteIconResourceName">
+    <l7:StringValue>validate.gif</l7:StringValue>
+</l7:Property>
+<l7:Property key="passMetricsToParent">
+    <l7:StringValue>false</l7:StringValue>
+</l7:Property>
+<l7:Property key="policyGuid">
+    <l7:StringValue>6aa2d277-b510-44e2-88ef-31ff01840c28</l7:StringValue>
+</l7:Property>
+                            </l7:Properties>
+                        </l7:EncapsulatedAssertion>
+                    </l7:Resource>
+                </l7:Item>
+                <l7:Item>
+                    <l7:Name>BOB Audit Log</l7:Name>
+                    <l7:Id>b0e8364165763b63405ace907c7c33c7</l7:Id>
+                    <l7:Type>POLICY</l7:Type>
+                    <l7:TimeStamp>2026-12-08T11:40:50.842+05:30</l7:TimeStamp>
+                    <l7:Resource>
+                        <l7:Policy guid="4ebb2a07-7a14-47e4-93d9-089476aab51b" id="b0e8364165763b63405ace907c7c33c7" version="0">
+                            <l7:PolicyDetail folderId="0000000000000000ffffffffffffec76" guid="4ebb2a07-7a14-47e4-93d9-089476aab51b" id="b0e8364165763b63405ace907c7c33c7" version="0">
+<l7:Name>BOB Audit Log</l7:Name>
+<l7:PolicyType>Include</l7:PolicyType>
+<l7:Properties>
+    <l7:Property key="hasRouting">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+    <l7:Property key="revision">
+        <l7:LongValue>1</l7:LongValue>
+    </l7:Property>
+    <l7:Property key="soap">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+</l7:Properties>
+                            </l7:PolicyDetail>
+                            <l7:Resources>
+<l7:ResourceSet tag="policy">
+    <l7:Resource type="policy">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;wsp:Policy xmlns:L7p="http://www.layer7tech.com/ws/policy" xmlns:wsp="http://schemas.xmlsoap.org/ws/2002/12/policy"&gt;
+    &lt;wsp:All wsp:Usage="Required"&gt;
+        &lt;L7p:AuditDetailAssertion&gt;
+            &lt;L7p:CustomLoggerSuffix stringValue="${componentId}"/&gt;
+            &lt;L7p:Detail stringValue="time = ${request.time.local} | node_name = ${ssgnode.name} | node_ip = ${ssgnode.ip} | channel_name = ${componentid} | client_txn_id=${clientTxnId} | apikey = ${request.http.header.apikey} | api_name = ${service.name} | api_uri = ${request.http.uri} | latency = ${httprouting.latency} | total_time = ${request.routingtotaltime} | remote_ip = ${request.tcp.remoteaddress} | x_forwarded_ip = ${request.http.header.x-forwarded-for} | http_version = ${request.http.version} | request_method = ${request.http.method} | request_headers = ${request.http.allheadervalues} | request_size = ${request.size} | request_url = ${request.url} | routing_url = ${httprouting.url} | response_time = ${gateway.time.local} | response_size = ${response.size} | response_status = ${response.http.status} | response_headers = ${response.http.allheadervalues} | error_code = ${error.code} | error_msg = ${error.msg} | error_reason = ${error.reason} | request_body = ${request.mainpart} | response_body = ${response.mainpart}"/&gt;
+            &lt;L7p:Level stringValue="WARNING"/&gt;
+        &lt;/L7p:AuditDetailAssertion&gt;
+    &lt;/wsp:All&gt;
+&lt;/wsp:Policy&gt;
+</l7:Resource>
+</l7:ResourceSet>
+                            </l7:Resources>
+                        </l7:Policy>
+                    </l7:Resource>
+                </l7:Item>
+                <l7:Item>
+                    <l7:Name>V2 CICD DEMO</l7:Name>
+                    <l7:Id>3cb838aa2d51b2d2cf93a3289c8a18c3</l7:Id>
+                    <l7:Type>SERVICE</l7:Type>
+                    <l7:TimeStamp>2026-12-08T11:40:50.847+05:30</l7:TimeStamp>
+                    <l7:Resource>
+                        <l7:Service id="3cb838aa2d51b2d2cf93a3289c8a18c3" version="1">
+                            <l7:ServiceDetail folderId="fe14cfeaf86b726e7a30b22418b7747a" id="3cb838aa2d51b2d2cf93a3289c8a18c3" version="1">
+<l7:Name>V2 CICD DEMO</l7:Name>
+<l7:Enabled>true</l7:Enabled>
+<l7:ServiceMappings>
+    <l7:HttpMapping>
+        <l7:UrlPattern>/api/v2/cicd</l7:UrlPattern>
+        <l7:Verbs>
+            <l7:Verb>GET</l7:Verb>
+            <l7:Verb>POST</l7:Verb>
+            <l7:Verb>PUT</l7:Verb>
+            <l7:Verb>DELETE</l7:Verb>
+        </l7:Verbs>
+    </l7:HttpMapping>
+</l7:ServiceMappings>
+<l7:Properties>
+    <l7:Property key="hasRouting">
+        <l7:BooleanValue>true</l7:BooleanValue>
+    </l7:Property>
+    <l7:Property key="internal">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+    <l7:Property key="policyRevision">
+        <l7:LongValue>5</l7:LongValue>
+    </l7:Property>
+    <l7:Property key="soap">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+    <l7:Property key="tracingEnabled">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+    <l7:Property key="wssProcessingEnabled">
+        <l7:BooleanValue>false</l7:BooleanValue>
+    </l7:Property>
+</l7:Properties>
+                            </l7:ServiceDetail>
+                            <l7:Resources>
+<l7:ResourceSet tag="policy">
+    <l7:Resource type="policy" version="4">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;wsp:Policy xmlns:L7p="http://www.layer7tech.com/ws/policy" xmlns:wsp="http://schemas.xmlsoap.org/ws/2002/12/policy"&gt;
+    &lt;wsp:All wsp:Usage="Required"&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="****************************************************************************************************"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue=":// Policy Name :- V2 CICD DEMO"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="****************************************************************************************************"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;L7p:AuditAssertion&gt;
+            &lt;L7p:SaveRequest booleanValue="true"/&gt;
+            &lt;L7p:SaveResponse booleanValue="true"/&gt;
+        &lt;/L7p:AuditAssertion&gt;
+        &lt;L7p:SetVariable&gt;
+            &lt;L7p:Base64Expression stringValue="ZGVtbw=="/&gt;
+            &lt;L7p:VariableToSet stringValue="componentId"/&gt;
+        &lt;/L7p:SetVariable&gt;
+        &lt;L7p:UUIDGenerator&gt;
+            &lt;L7p:TargetVariable stringValue="clientTxnId"/&gt;
+        &lt;/L7p:UUIDGenerator&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="*******************  Validate HTTP Method"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;wsp:OneOrMore wsp:Usage="Required"&gt;
+            &lt;wsp:All wsp:Usage="Required"&gt;
+                &lt;L7p:Encapsulated&gt;
+                    &lt;L7p:EncapsulatedAssertionConfigGuid stringValue="b8822449-71ff-455b-8f10-39122e6c549b"/&gt;
+                    &lt;L7p:EncapsulatedAssertionConfigName stringValue="OTK HTTP Method Validation"/&gt;
+                    &lt;L7p:Parameters mapValue="included"&gt;
+                        &lt;L7p:entry&gt;
+                            &lt;L7p:key stringValue="custom"/&gt;
+                            &lt;L7p:value stringValue=""/&gt;
+                        &lt;/L7p:entry&gt;
+                        &lt;L7p:entry&gt;
+                            &lt;L7p:key stringValue="method"/&gt;
+                            &lt;L7p:value stringValue="POST"/&gt;
+                        &lt;/L7p:entry&gt;
+                    &lt;/L7p:Parameters&gt;
+                &lt;/L7p:Encapsulated&gt;
+                &lt;L7p:AuditDetailAssertion&gt;
+                    &lt;L7p:CustomLoggerSuffix stringValue="${componentId}"/&gt;
+                    &lt;L7p:Detail stringValue="HTTP Method Verified - success"/&gt;
+                    &lt;L7p:Level stringValue="WARNING"/&gt;
+                &lt;/L7p:AuditDetailAssertion&gt;
+            &lt;/wsp:All&gt;
+            &lt;wsp:All wsp:Usage="Required"&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="NDA1"/&gt;
+                    &lt;L7p:DataType variableDataType="int"/&gt;
+                    &lt;L7p:VariableToSet stringValue="error.code"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="TWV0aG9kIE5vdCBBbGxvd2Vk"/&gt;
+                    &lt;L7p:VariableToSet stringValue="error.msg"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="SFRUUCBNZXRob2QgTm90IEFsbG93ZWQ="/&gt;
+                    &lt;L7p:VariableToSet stringValue="error.reason"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="JHtlcnJvci5jb2RlfQ=="/&gt;
+                    &lt;L7p:VariableToSet stringValue="portal.analytics.response.code"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:Include&gt;
+                    &lt;L7p:PolicyGuid stringValue="4ebb2a07-7a14-47e4-93d9-089476aab51b"/&gt;
+                    &lt;L7p:PolicyName stringValue="BOB Audit Log"/&gt;
+                &lt;/L7p:Include&gt;
+                &lt;L7p:CustomizeErrorResponse&gt;
+                    &lt;L7p:Content stringValueReference="inline"&gt;&lt;![CDATA[{
+	"code":"${error.code}",
+	"message":"${error.msg}"
+}]]&gt;&lt;/L7p:Content&gt;
+                    &lt;L7p:ContentType stringValue="application/json; charset=UTF-8"/&gt;
+                    &lt;L7p:ExtraHeaders nameValuePairArray="included"/&gt;
+                    &lt;L7p:HttpStatus stringValue="${error.code}"/&gt;
+                &lt;/L7p:CustomizeErrorResponse&gt;
+                &lt;L7p:FalseAssertion/&gt;
+                &lt;L7p:assertionComment&gt;
+                    &lt;L7p:Properties mapValue="included"&gt;
+                        &lt;L7p:entry&gt;
+                            &lt;L7p:key stringValue="RIGHT.COMMENT"/&gt;
+                            &lt;L7p:value stringValue=" // Handle Error"/&gt;
+                        &lt;/L7p:entry&gt;
+                    &lt;/L7p:Properties&gt;
+                &lt;/L7p:assertionComment&gt;
+            &lt;/wsp:All&gt;
+        &lt;/wsp:OneOrMore&gt;
+        &lt;L7p:CommentAssertion&gt;
+            &lt;L7p:Comment stringValue="*******************  Validate HTTP Content-Type"/&gt;
+        &lt;/L7p:CommentAssertion&gt;
+        &lt;wsp:OneOrMore wsp:Usage="Required"&gt;
+            &lt;wsp:All wsp:Usage="Required"&gt;
+                &lt;L7p:ComparisonAssertion&gt;
+                    &lt;L7p:CaseSensitive booleanValue="false"/&gt;
+                    &lt;L7p:Expression1 stringValue="${request.http.header.content-type}"/&gt;
+                    &lt;L7p:MultivaluedComparison multivaluedComparison="ANY"/&gt;
+                    &lt;L7p:Operator operatorNull="null"/&gt;
+                    &lt;L7p:Predicates predicates="included"&gt;
+                        &lt;L7p:item dataType="included"&gt;
+                            &lt;L7p:Type variableDataType="string"/&gt;
+                        &lt;/L7p:item&gt;
+                        &lt;L7p:item binary="included"&gt;
+                            &lt;L7p:CaseSensitive booleanValue="false"/&gt;
+                            &lt;L7p:RightValue stringValue="application/json"/&gt;
+                        &lt;/L7p:item&gt;
+                    &lt;/L7p:Predicates&gt;
+                &lt;/L7p:ComparisonAssertion&gt;
+                &lt;L7p:AuditDetailAssertion&gt;
+                    &lt;L7p:CustomLoggerSuffix stringValue="${componentId}"/&gt;
+                    &lt;L7p:Detail stringValue="Content-Type Validation- success"/&gt;
+                    &lt;L7p:Level stringValue="WARNING"/&gt;
+                &lt;/L7p:AuditDetailAssertion&gt;
+            &lt;/wsp:All&gt;
+            &lt;wsp:All wsp:Usage="Required"&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="NDE1"/&gt;
+                    &lt;L7p:DataType variableDataType="int"/&gt;
+                    &lt;L7p:VariableToSet stringValue="error.code"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="VW5zdXBwb3J0ZWQgTWVkaWEgVHlwZQ=="/&gt;
+                    &lt;L7p:VariableToSet stringValue="error.msg"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="SW52YWxpZCBDb250ZW50IFR5cGU="/&gt;
+                    &lt;L7p:VariableToSet stringValue="error.reason"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:SetVariable&gt;
+                    &lt;L7p:Base64Expression stringValue="JHtlcnJvci5jb2RlfQ=="/&gt;
+                    &lt;L7p:VariableToSet stringValue="portal.analytics.response.code"/&gt;
+                &lt;/L7p:SetVariable&gt;
+                &lt;L7p:Include&gt;
+                    &lt;L7p:PolicyGuid stringValue="4ebb2a07-7a14-47e4-93d9-089476aab51b"/&gt;
+                    &lt;L7p:PolicyName stringValue="BOB Audit Log"/&gt;
+                &lt;/L7p:Include&gt;
+                &lt;L7p:CustomizeErrorResponse&gt;
+                    &lt;L7p:Content stringValueReference="inline"&gt;&lt;![CDATA[{
+	"code":"${error.code}",
+	"message":"${error.msg}"
+}]]&gt;&lt;/L7p:Content&gt;
+                    &lt;L7p:ContentType stringValue="application/json; charset=UTF-8"/&gt;
+                    &lt;L7p:ExtraHeaders nameValuePairArray="included"/&gt;
+                    &lt;L7p:HttpStatus stringValue="${error.code}"/&gt;
+                &lt;/L7p:CustomizeErrorResponse&gt;
+                &lt;L7p:FalseAssertion/&gt;
+                &lt;L7p:assertionComment&gt;
+                    &lt;L7p:Properties mapValue="included"&gt;
+                        &lt;L7p:entry&gt;
+                            &lt;L7p:key stringValue="RIGHT.COMMENT"/&gt;
+                            &lt;L7p:value stringValue=" // Handle Error"/&gt;
+                        &lt;/L7p:entry&gt;
+                    &lt;/L7p:Properties&gt;
+                &lt;/L7p:assertionComment&gt;
+            &lt;/wsp:All&gt;
+        &lt;/wsp:OneOrMore&gt;
+        &lt;L7p:HardcodedResponse&gt;
+            &lt;L7p:Base64ResponseBody stringValue="ewoJIm1lc3NhZ2UiOiJzdWNjZXNzIgp9"/&gt;
+            &lt;L7p:EarlyResponse booleanValue="true"/&gt;
+            &lt;L7p:ResponseContentType stringValue="application/json; charset=UTF-8"/&gt;
+        &lt;/L7p:HardcodedResponse&gt;
+    &lt;/wsp:All&gt;
+&lt;/wsp:Policy&gt;
+</l7:Resource>
+</l7:ResourceSet>
+                            </l7:Resources>
+                        </l7:Service>
+                    </l7:Resource>
+                </l7:Item>
+            </l7:References>
+            <l7:Mappings>
+                <l7:Mapping action="NewOrExisting" srcId="161861da3a78c5dcdc62696d16914781" srcUri="https://192.168.10.40:8443/restman/1.0/folders/161861da3a78c5dcdc62696d16914781" type="FOLDER">
+                    <l7:Properties>
+                        <l7:Property key="FailOnNew">
+                            <l7:BooleanValue>true</l7:BooleanValue>
+                        </l7:Property>
+                    </l7:Properties>
+                </l7:Mapping>
+                <l7:Mapping action="NewOrExisting" srcId="303eaa3c2c3dbc1a7b1661b134981c72" srcUri="https://192.168.10.40:8443/restman/1.0/policies/303eaa3c2c3dbc1a7b1661b134981c72" type="POLICY"/>
+                <l7:Mapping action="NewOrExisting" srcId="e001cfd0c1c1ffaa18e187b5e72fd08e" srcUri="https://192.168.10.40:8443/restman/1.0/folders/e001cfd0c1c1ffaa18e187b5e72fd08e" type="FOLDER">
+                    <l7:Properties>
+                        <l7:Property key="FailOnNew">
+                            <l7:BooleanValue>true</l7:BooleanValue>
+                        </l7:Property>
+                    </l7:Properties>
+                </l7:Mapping>
+                <l7:Mapping action="NewOrExisting" srcId="e001cfd0c1c1ffaa18e187b5e72fd946" srcUri="https://192.168.10.40:8443/restman/1.0/policies/e001cfd0c1c1ffaa18e187b5e72fd946" type="POLICY"/>
+                <l7:Mapping action="NewOrExisting" srcId="3f6b5c92ca2ac3665bc7d8780bc4d876" srcUri="https://192.168.10.40:8443/restman/1.0/encapsulatedAssertions/3f6b5c92ca2ac3665bc7d8780bc4d876" type="ENCAPSULATED_ASSERTION"/>
+                <l7:Mapping action="NewOrExisting" srcId="0000000000000000ffffffffffffec76" srcUri="https://192.168.10.40:8443/restman/1.0/folders/0000000000000000ffffffffffffec76" type="FOLDER">
+                    <l7:Properties>
+                        <l7:Property key="FailOnNew">
+                            <l7:BooleanValue>true</l7:BooleanValue>
+                        </l7:Property>
+                    </l7:Properties>
+                </l7:Mapping>
+                <l7:Mapping action="NewOrExisting" srcId="b0e8364165763b63405ace907c7c33c7" srcUri="https://192.168.10.40:8443/restman/1.0/policies/b0e8364165763b63405ace907c7c33c7" type="POLICY"/>
+                <l7:Mapping action="NewOrExisting" srcId="fe14cfeaf86b726e7a30b22418b7747a" srcUri="https://192.168.10.40:8443/restman/1.0/folders/fe14cfeaf86b726e7a30b22418b7747a" type="FOLDER">
+                    <l7:Properties>
+                        <l7:Property key="FailOnNew">
+                            <l7:BooleanValue>true</l7:BooleanValue>
+                        </l7:Property>
+                    </l7:Properties>
+                </l7:Mapping>
+                <l7:Mapping action="NewOrExisting" srcId="3cb838aa2d51b2d2cf93a3289c8a18c3" srcUri="https://192.168.10.40:8443/restman/1.0/services/3cb838aa2d51b2d2cf93a3289c8a18c3" type="SERVICE"/>
+            </l7:Mappings>
+        </l7:Bundle>
+    </l7:Resource>
+</l7:Item>
