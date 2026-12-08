@@ -483,7 +483,7 @@
             &lt;/wsp:All&gt;
         &lt;/wsp:OneOrMore&gt;
         &lt;L7p:HardcodedResponse&gt;
-            &lt;L7p:Base64ResponseBody stringValue="ewoJIm1lc3NhZ2UiOiJzdWNjZXNzIgp9"/&gt;
+            &lt;L7p:Base64ResponseBody stringValue="ewoJIm1lc3NhZ2UiOiJzdWNjZXNzIC0gdXBkYXRlZCB0aHJvdWdoIEdpdCBDSS9DRCIKfQ=="/&gt;
             &lt;L7p:EarlyResponse booleanValue="true"/&gt;
             &lt;L7p:ResponseContentType stringValue="application/json; charset=UTF-8"/&gt;
         &lt;/L7p:HardcodedResponse&gt;
