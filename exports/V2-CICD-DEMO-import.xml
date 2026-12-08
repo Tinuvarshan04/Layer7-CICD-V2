@@ -523,7 +523,7 @@
                         </l7:Property>
                     </l7:Properties>
                 </l7:Mapping>
-                <l7:Mapping action="NewOrExisting" srcId="3cb838aa2d51b2d2cf93a3289c8a18c3" srcUri="https://192.168.10.40:8443/restman/1.0/services/3cb838aa2d51b2d2cf93a3289c8a18c3" type="SERVICE" />
+                <l7:Mapping action="NewOrUpdate" srcId="3cb838aa2d51b2d2cf93a3289c8a18c3" srcUri="https://192.168.10.40:8443/restman/1.0/services/3cb838aa2d51b2d2cf93a3289c8a18c3" type="SERVICE" />
             </l7:Mappings>
         </l7:Bundle>
     
